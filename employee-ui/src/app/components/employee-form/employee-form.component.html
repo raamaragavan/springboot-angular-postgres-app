@@ -1,0 +1,73 @@
+ <h2>{{ isEdit ? 'Edit' : 'Add' }} Employee</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div style="margin-bottom:0.75rem">
+        <label>
+          First Name
+          <input formControlName="firstName" />
+        </label>
+        <div *ngIf="firstName.invalid && (firstName.dirty || firstName.touched)" style="color:#c00;font-size:0.9rem">
+          <div *ngIf="firstName.errors?.['required']">firstName is required.</div>
+          <div *ngIf="firstName.errors?.['minlength']">firstName must be at least 2 characters.</div>
+        </div>
+      </div>
+      <div style="margin-bottom:0.75rem">
+        <label>
+          Last Name
+          <input formControlName="lastName" />
+        </label>
+        <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)" style="color:#c00;font-size:0.9rem">
+          <div *ngIf="lastName.errors?.['required']">lastName is required.</div>
+          <div *ngIf="lastName.errors?.['minlength']">lastName must be at least 2 characters.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.75rem">
+        <label>
+          Position
+          <input formControlName="position" />
+        </label>
+        <div *ngIf="position.invalid && (position.dirty || position.touched)" style="color:#c00;font-size:0.9rem">
+          <div *ngIf="position.errors?.['required']">Position is required.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.75rem">
+        <label>
+          Salary
+          <input formControlName="salary" />
+        </label>
+        <div *ngIf="salary.invalid && (salary.dirty || salary.touched)" style="color:#c00;font-size:0.9rem">
+          <div *ngIf="salary.errors?.['required']">salary is required.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.75rem">
+        <label>
+          Email
+          <input formControlName="email" />
+        </label>
+        <div *ngIf="email.invalid && (email.dirty || email.touched)" style="color:#c00;font-size:0.9rem">
+          <div *ngIf="email.errors?.['email']">Enter a valid email.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.75rem">
+        <label>
+          Hire Date
+          <input formControlName="hireDate" />
+        </label>
+        <div *ngIf="hireDate.invalid && (hireDate.dirty || hireDate.touched)" style="color:#c00;font-size:0.9rem">
+        <div *ngIf="hireDate.errors?.['required']">hireDate is required.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.5rem">
+        <button type="submit" [disabled]="form.invalid || saving">
+          {{ saving ? (isEdit ? 'Saving…' : 'Creating…') : (isEdit ? 'Save' : 'Create') }}
+        </button>
+        <a routerLink="/employees">Cancel</a>
+      </div>
+
+      <div *ngIf="error" style="color:#c00;margin-top:0.75rem">{{ error }}</div>
+    </form>

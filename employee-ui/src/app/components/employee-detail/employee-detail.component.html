@@ -1,0 +1,12 @@
+<div class="employee-detail" *ngIf="employee">
+  <button (click)="goBack()">← Back</button>
+
+  <h2>{{employee.firstName}} {{employee.lastName}}</h2>
+
+  <div class="meta">
+    <p><strong>Position:</strong> {{employee.position}}</p>
+    <p><strong>Salary:</strong> {{employee.salary}}</p>
+     <p><strong>Hire date:</strong> {{employee.hireDate}}</p>
+    <p><strong>Email:</strong> <a [href]="'mailto:' + employee.email">{{employee.email}}</a></p>
+  </div>
+</div>
